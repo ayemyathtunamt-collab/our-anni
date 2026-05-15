@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Anniversary 🥑</title>
+    <style>
+        :root {
+            --avo-green: #588157;
+            --soft-lime: #a3b18a;
+            --cream: #fefae0;
+            --dark-text: #344e41;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #fefae0, #a3b18a, #e9edc9, #ccd5ae);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            color: var(--dark-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.65); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 2.5rem;
+            border-radius: 35px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+            width: 85%;
+            max-width: 450px;
+        }
+
+        .names { font-size: 1.6rem; font-weight: bold; color: var(--avo-green); margin-bottom: 5px; }
+        
+        .avo-icon {
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .box {
+            background: var(--avo-green);
+            color: white;
+            padding: 15px 5px;
+            border-radius: 20px;
+        }
+
+        .box span { display: block; font-size: 1.4rem; font-weight: bold; }
+        .box label { font-size: 0.6rem; text-transform: uppercase; }
+
+        /* THE PLAY BUTTON */
+        #music-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: var(--avo-green);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(88, 129, 87, 0.4);
+            transition: 0.3s;
+        }
+
+        #music-btn:active { transform: scale(0.95); }
+
+        footer { margin-top: 25px; font-style: italic; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+    <!-- FOOLS / CAN'T HELP FALLING IN LOVE MP3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://files.catbox.moe/dngnx0.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="avo-icon">🥑</div>
+        
+        <div class="names">WYMH & AMT</div>
+        <p style="margin-top: 0; opacity: 0.8;">Since June 14, 2024</p>
+
+        <div class="counter-grid">
+            <div class="box"><span id="years">0</span><label>Years</label></div>
+            <div class="box"><span id="months">0</span><label>Months</label></div>
+            <div class="box"><span id="days">0</span><label>Days</label></div>
+        </div>
+
+        <div class="counter-grid">
+            <div class="box" style="background: var(--soft-lime);"><span id="hours">00</span><label>Hours</label></div>
+            <div class="box" style="background: var(--soft-lime);"><span id="minutes">00</span><label>Mins</label></div>
+            <div class="box" style="background: var(--soft-lime);"><span id="seconds">00</span><label>Secs</label></div>
+        </div>
+
+        <button id="music-btn" onclick="playMusic()">🎵 Tap to hear "Fools"</button>
+
+        <footer>"Take my hand, take my whole life too..."</footer>
+    </div>
+
+    <script>
+        function playMusic() {
+            const audio = document.getElementById("bgMusic");
+            audio.play();
+            document.getElementById("music-btn").innerText = "Now Playing... 🥑";
+            document.getElementById("music-btn").style.background = "#a3b18a";
+        }
+
+        // TIMER
+        const startDate = new Date("2024-06-14T00:00:00");
+        function updateCounter() {
+            const now = new Date();
+            let diff = now - startDate;
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+            if (days < 0) { months--; let prevMonth = new Date(now.getFullYear(), now.getMonth(), 0); days += prevMonth.getDate(); }
+            if (months < 0) { years--; months += 12; }
+            let seconds = Math.floor(diff / 1000);
+            let minutes = Math.floor(seconds / 60);
+            let hours = Math.floor(minutes / 60);
+            document.getElementById("years").innerText = years;
+            document.getElementById("months").innerText = months;
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = (hours % 24).toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = (minutes % 60).toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = (seconds % 60).toString().padStart(2, '0');
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+    </script>
+</body>
+</html>
